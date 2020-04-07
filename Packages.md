@@ -7,6 +7,7 @@ In my bedroom, I have [fairy lights](https://www.amazon.com/gp/product/B01K48MJ8
 
 This simple package just provides an auto-off automation for these lights. See also `bedroom_light_alarm` below.
 
+
 ### [`bedroom_light_alarm`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/bedroom_light_alarm.yaml)
 
 (See also `bedroom_fairy_lights`.)
@@ -20,9 +21,10 @@ Depends on:
 - [`sensor.time`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/sensor/date_and_time.yaml) - [Time & Date sensor docs](https://www.home-assistant.io/integrations/time_date/)
 - [`input_boolean.vacation_mode`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/vacation_mode.yaml#L1-L4)
 
+
 ### [`bedroom_tv`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/bedroom_tv.yaml)
 
-This package exposes a [universal media player](https://www.home-assistant.io/integrations/universal/) to give one main `media_player` entity for the Bedroom Roku TV. Combining the normal Roku `media_player` with the specific Plex player gives the most correct status and controls.
+This package exposes a [universal media player](https://www.home-assistant.io/integrations/universal/) to give one main `media_player` entity for the Bedroom Roku. Combining the normal Roku `media_player` with the specific Plex player gives the most correct status and controls.
 
 ![Screenshot of Bedroom Roku Remote](https://user-images.githubusercontent.com/2474463/78612279-f019a100-7836-11ea-9e41-c2a0b4535313.png)
 
@@ -30,6 +32,7 @@ Depends on:
 - `media_player.bedroom_roku` - [Roku integration docs](https://www.home-assistant.io/integrations/roku/)
 - `media_player.plex_bedroom_tv` - [Plex integration docs](https://www.home-assistant.io/integrations/plex/)
 - [Roku Remote Custom Card](https://github.com/iantrich/roku-card)
+
 
 ### [`bedside_button_1_maggie`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/bedside_button_1_maggie.yaml) and [`bedside_button_2_corban`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/bedside_button_2_corban.yaml)
 
@@ -52,11 +55,13 @@ Corban's button is a [single-button Xiaomi Aqara wireless switch](https://www.zi
 Depends on:
 - [Zigbee2MQTT](https://www.zigbee2mqtt.io)
 
+
 ### [`donut_delivery`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/donut_delivery.yaml)
 
 A silly project I made to test out notification frameworks a long time ago. I'm not sure it even still works.
 
 ![Screenshot of the Donut Delivery UI](https://user-images.githubusercontent.com/2474463/78613725-88655500-783a-11ea-946c-3030e6cabdff.png)
+
 
 ### [`google_home`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/google_home.yaml)
 
@@ -73,6 +78,7 @@ With 5 Google Home Minis in the apartment, this package contains some easier way
 Depends on:
 - `tts.google_cloud_say` - [Google Cloud TTS docs](https://www.home-assistant.io/integrations/google_cloud/)
 - [Google Cast integration docs](https://www.home-assistant.io/integrations/cast/) (auto-discovered)
+
 
 ### [`home_away_mode`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/home_away_mode.yaml)
 
@@ -93,6 +99,7 @@ When leaving, turn everything off, set the thermostat accordingly, and optionall
 Depends on:
 - [Zigbee2MQTT](https://www.zigbee2mqtt.io) for the IKEA switch
 
+
 ### [`litter_box_reminder`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/litter_box_reminder.yaml)
 
 We have cats (Sasha and Maya). For the evening litter box clean, either Maggie or me might get around to it. To remind us and to avoid duplicate efforts, both adult's phones are notified at 7PM. If either notification is acknowledged and dismissed, remove the notification from both phones.
@@ -101,3 +108,37 @@ We have cats (Sasha and Maya). For the evening litter box clean, either Maggie o
 
 Depends on:
 - [Home Assistant Companion](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android), the official Android app
+
+
+### [`living_room_tv`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/living_room_tv.yaml)
+
+This is my largest package in my HASS configuration, and it should likely be split into a couple smaller packages. This package covers all of the living room media center automations, scripts, etc.
+
+#### Soundbar Control
+(TODO: This might be worth breaking out into it's own project page.)
+In the living room media center, we use a Roku TV and a non-smart soundbar. In order to add control for the soundbar to HASS, I built an IR interceptor/repeater called [`soundbar_controller`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/esphome/soundbar_controller.yaml) with [ESPHome](https://esphome.io/).
+![Wiring diagram for the soundbar controller](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/esphome/wiring_diagrams/soundbar_controller/SoundbarController_pcb.png)
+
+When the `soundbar_controller` receives a volume up command from the remote we use, it then sends the soundbar's volume up command back out. In this way, we've effectively made our non-universal remote control multiple devices.
+The `soundbar_controller` exposes `switch` components to send IR commands to the soundbar as well as `binary_sensor` components for received IR commands from the Roku TV's remote. This way, HASS can control the soundbar, but it can't determine the current state.
+
+#### TV and Media Center
+The rest of this package is useful helpers to make watching TV more fun. These scripts change often, but here are some example automations:
+- "Game Mode" and "Movie Mode" to set the lighting, turn on the TV and soundbar, and (optionally) switch the TV to the correct source.
+  - These are also exposed through Google Assistant, so we regularly say, "Hey Google, turn on movie mode" as we enter the room.
+- When someone starts casting to the [Chromecast Ultra](https://store.google.com/us/product/chromecast_ultra) connected to the TV, automatically turn on the TV and soundbar and switch to the correct input.
+  - Note this is not done automatically with CEC; HASS sees when the Chromecast goes into a "playing" state and responds accordingly.
+- When something is casting to the Chromecast, intercept the play/pause button on the Roku remote to send play/pause to the Chromecast.
+  - This uses the `soundbar_controller` to catch the otherwise-ignored button press. It makes it easy to just grab the remote and not question which source is currently playing.
+
+As with the `bedroom_tv`, this package also exposes a [universal media player](https://www.home-assistant.io/integrations/universal/) to give one main `media_player` entity. It combines the normal Roku `media_player` with the specific Plex and Chromecast players.
+
+![Screenshot of Living Room Roku Remote](https://user-images.githubusercontent.com/2474463/78625303-b7d78a00-7859-11ea-92a1-a937dd174799.png)
+
+Depends on:
+- `media_player.65_tcl_roku_tv` - [Roku integration docs](https://www.home-assistant.io/integrations/roku/)
+- `media_player.plex_living_room_roku_tv` - [Plex integration docs](https://www.home-assistant.io/integrations/plex/)
+- [Roku Remote Custom Card](https://github.com/iantrich/roku-card)
+- [ESPHome](https://esphome.io/)
+
+### (To be continued)
