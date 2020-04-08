@@ -142,4 +142,22 @@ Depends on:
 - [Roku Remote Custom Card](https://github.com/iantrich/roku-card)
 - [ESPHome](https://esphome.io/)
 
+
+### [`nas`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/nas.yaml)
+
+We have a Synology DS1019+ NAS device set up as a Plex media server and auto-downloader.
+When this system is downloading content, it could potentially slow down other devices on the network. I could put a simple schedule in place to avoid that, but automation is more fun.
+Here are the download rules:
+- If no one is home, download at full speed.
+- If someone is home but it's overnight, download at full speed.
+- If someone is home and it's during the normally-awake hours, throttle the download speed.
+
+This package also exposes an `input_select` to manually change the download mode (including pausing downloads), and an `input_boolean` to disable the automatic rules above. This is especially useful when I'm working on the NAS and want to pause all downloads for multiple days.
+
+![Screenshot of NAS control card](https://user-images.githubusercontent.com/2474463/78738603-41518f80-7920-11ea-808d-a57ab4af2726.png)
+
+Depends on:
+- [Plex integration](https://www.home-assistant.io/integrations/plex/)
+- [NZBGet integration](https://www.home-assistant.io/integrations/nzbget/)
+
 ### (To be continued)
