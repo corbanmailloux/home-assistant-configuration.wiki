@@ -115,7 +115,7 @@ Depends on:
 This is my largest package in my HASS configuration, and it should likely be split into a couple smaller packages. This package covers all of the living room media center automations, scripts, etc.
 
 #### Soundbar Control
-(TODO: This might be worth breaking out into it's own project page.)
+(TODO: This might be worth breaking out into its own project page.)
 
 In the living room media center, we use a Roku TV and a non-smart soundbar. In order to add control for the soundbar to HASS, I built an IR interceptor/repeater called [`soundbar_controller`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/esphome/soundbar_controller.yaml) with [ESPHome](https://esphome.io/).
 ![Wiring diagram for the soundbar controller](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/esphome/wiring_diagrams/soundbar_controller/SoundbarController_pcb.png)
