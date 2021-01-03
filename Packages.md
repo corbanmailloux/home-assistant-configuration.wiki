@@ -102,26 +102,27 @@ Depends on:
 
 ### [`litter_box_reminder`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/litter_box_reminder.yaml)
 
-We have cats (Sasha and Maya). For the evening litter box clean, either Maggie or me might get around to it. To remind us and to avoid duplicate efforts, both adult's phones are notified at 7PM. If either notification is acknowledged and dismissed, remove the notification from both phones.
+We have cats ([Sasha and Maya](https://www.instagram.com/theladies_sashaandmaya/)). The litter box needs to be cleaned each day, and either human member of the household might get around to it. To remind us and to avoid duplicate efforts, both of our phones are notified at 7PM. If either notification is acknowledged and dismissed, remove the notification from both phones.
 
 ![Screenshot of Android notification](https://user-images.githubusercontent.com/2474463/78616043-20663d00-7841-11ea-980e-5139cbc38e6e.png)
 
 Depends on:
-- [Home Assistant Companion](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android), the official Android app
+- Home Assistant Companion, the official app - [Android](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android), [iOS](https://apps.apple.com/us/app/home-assistant/id1099568401?ls=1)
 
 
 ### [`living_room_tv`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/living_room_tv.yaml)
 
 This is my largest package in my HASS configuration, and it should likely be split into a couple smaller packages. This package covers all of the living room media center automations, scripts, etc.
 
-#### Soundbar Control
+#### Soundbar Control / IR Receiver
 (TODO: This might be worth breaking out into its own project page.)
 
 In the living room media center, we use a Roku TV and a non-smart soundbar. In order to add control for the soundbar to HASS, I built an IR interceptor/repeater called [`soundbar_controller`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/esphome/soundbar_controller.yaml) with [ESPHome](https://esphome.io/).
 ![Wiring diagram for the soundbar controller](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/esphome/wiring_diagrams/soundbar_controller/SoundbarController_pcb.png)
 
-When the `soundbar_controller` receives a volume up command from the remote we use, it then sends the soundbar's volume up command back out. In this way, we've effectively made our non-universal remote control multiple devices.
-The `soundbar_controller` exposes `switch` components to send IR commands to the soundbar as well as `binary_sensor` components for received IR commands from the Roku TV's remote. This way, HASS can control the soundbar, but it can't determine the current state.
+The device serves two purposes:
+1. It allows power and volume control of the soundbar from within Home Assistant.
+2. It functions as an IR receiver. The universal remote we use has a few extra, unused buttons. These buttons are picked up by the receiver and sent to HASS as events, ultimately controlling the lighting in the room. This is an excellent and cheap way to get the feeling of fancier remote controls like the Logitech Harmony remotes.
 
 #### TV and Media Center
 The rest of this package is useful helpers to make watching TV more fun. These scripts change often, but here are some example automations:
