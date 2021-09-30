@@ -162,3 +162,11 @@ Depends on:
 - [NZBGet integration](https://www.home-assistant.io/integrations/nzbget/)
 
 ### (To be continued)
+
+### [Window - HVAC Interlock](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/window_hvac_interlock.yaml)
+
+With a smart thermostat and a couple door/window sensors, this package ensures that we aren't running the heat or air conditioning while a window is open. It's built using a state machine, roughly matching this flow:
+![State Machine Diagram](https://user-images.githubusercontent.com/2474463/135375981-b2ff5633-abd1-40fe-8877-cc603296eef1.png)
+
+This is more complicated than it could be, but I didn't want the HVAC to automatically come back on right when everything is closed. Instead, I display a dynamic card on the wall display with two options: dismiss or reset the HVAC to its previous state.
+![Screenshot of reminder card](https://user-images.githubusercontent.com/2474463/135376277-77cc1acd-c38b-429f-8d9b-d50f0cca72c8.png)
