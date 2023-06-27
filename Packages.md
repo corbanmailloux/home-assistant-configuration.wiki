@@ -56,50 +56,6 @@ Depends on:
 - [Zigbee2MQTT](https://www.zigbee2mqtt.io)
 
 
-### [`donut_delivery`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/donut_delivery.yaml)
-
-A silly project I made to test out notification frameworks a long time ago. I'm not sure it even still works.
-
-![Screenshot of the Donut Delivery UI](https://user-images.githubusercontent.com/2474463/78613725-88655500-783a-11ea-946c-3030e6cabdff.png)
-
-
-### [`google_home`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/google_home.yaml)
-
-With 5 Google Home Minis in the apartment, this package contains some easier ways to work with them. 
-- A [universal media player](https://www.home-assistant.io/integrations/universal/) combines them to one `media_player` entity that I can show in Lovelace. The main `media_player` will function as whichever Google Home is currently playing or paused.
-![Screenshot of Lovelace media player](https://user-images.githubusercontent.com/2474463/78614422-856b6400-783c-11ea-9b69-107c9b0fb418.png)
-
-- Some fun scripts to make it easier to sent TTS data to a specific Google Home.
-![Screenshot of "Make the Homes Speak" card](https://user-images.githubusercontent.com/2474463/78614312-3a515100-783c-11ea-8436-afa1903ff119.png)
-
-- A script to set each Google Home Mini to a preset volume level. This is useful before attempting to play music or podcasts on all devices. Because we may have set the volume manually on any of them, this sets everything back to a known-good volume balance.
-![Screenshot of volume control card](https://user-images.githubusercontent.com/2474463/78614691-44c01a80-783d-11ea-867d-7f6a001c2398.png)
-
-Depends on:
-- `tts.google_cloud_say` - [Google Cloud TTS docs](https://www.home-assistant.io/integrations/google_cloud/)
-- [Google Cast integration docs](https://www.home-assistant.io/integrations/cast/) (auto-discovered)
-
-
-### [`home_away_mode`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/home_away_mode.yaml)
-
-We wanted a simple, boolean indication of if anyone is actually home. In most cases, we realized it didn't matter _who_ was in the house; if someone is there, we have a basic set of actions that should be taken. This also exposes `input_boolean.home_occupied` and `binary_sensor.home_occupied` to use in many automations.
-
-The home can be set to occupied by:
-- Opening an entry door
-- Having either of the members of the household be home for at least 5 minutes
-- Pressing the "on" button on the [IKEA Trådfri switch](https://www.ikea.com/us/en/p/tradfri-wireless-dimmer-white-10408598/) at the front door
-
-The home can be set as unoccupied by:
-- Pressing the "off" button on the [IKEA Trådfri switch](https://www.ikea.com/us/en/p/tradfri-wireless-dimmer-white-10408598/) at the front door
-- Having no one be home for at least 60 minutes
-
-This package also contains automations that run when the occupancy changes at home. For example, when someone gets home, turn on a light and play a pleasant "welcome home" message (but only if it wouldn't interrupt something playing).
-When leaving, turn everything off, set the thermostat accordingly, and optionally run the vacuum.
-
-Depends on:
-- [Zigbee2MQTT](https://www.zigbee2mqtt.io) for the IKEA switch
-
-
 ### [`litter_box_reminder`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/litter_box_reminder.yaml)
 
 We have cats ([Sasha and Maya](https://www.instagram.com/theladies_sashaandmaya/)). The litter box needs to be cleaned each day, and either human member of the household might get around to it. To remind us and to avoid duplicate efforts, both of our phones are notified at 7PM. If either notification is acknowledged and dismissed, remove the notification from both phones.
@@ -108,40 +64,6 @@ We have cats ([Sasha and Maya](https://www.instagram.com/theladies_sashaandmaya/
 
 Depends on:
 - Home Assistant Companion, the official app - [Android](https://play.google.com/store/apps/details?id=io.homeassistant.companion.android), [iOS](https://apps.apple.com/us/app/home-assistant/id1099568401?ls=1)
-
-
-### [`living_room_tv`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/living_room_tv.yaml)
-
-This is my largest package in my HASS configuration, and it should likely be split into a couple smaller packages. This package covers all of the living room media center automations, scripts, etc.
-
-#### Soundbar Control / IR Receiver
-(TODO: This might be worth breaking out into its own project page.)
-
-In the living room media center, we use a Roku TV and a non-smart soundbar. In order to add control for the soundbar to HASS, I built an IR interceptor/repeater called [`soundbar_controller`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/esphome/soundbar_controller.yaml) with [ESPHome](https://esphome.io/).
-![Wiring diagram for the soundbar controller](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/esphome/wiring_diagrams/soundbar_controller/SoundbarController_pcb.png)
-
-The device serves two purposes:
-1. It allows power and volume control of the soundbar from within Home Assistant.
-2. It functions as an IR receiver. The universal remote we use has a few extra, unused buttons. These buttons are picked up by the receiver and sent to HASS as events, ultimately controlling the lighting in the room. This is an excellent and cheap way to get the feeling of fancier remote controls like the Logitech Harmony remotes.
-
-#### TV and Media Center
-The rest of this package is useful helpers to make watching TV more fun. These scripts change often, but here are some example automations:
-- "Game Mode" and "Movie Mode" to set the lighting, turn on the TV and soundbar, and (optionally) switch the TV to the correct source.
-  - These are also exposed through Google Assistant, so we regularly say, "Hey Google, turn on movie mode" as we enter the room.
-- When someone starts casting to the [Chromecast Ultra](https://store.google.com/us/product/chromecast_ultra) connected to the TV, automatically turn on the TV and soundbar and switch to the correct input.
-  - Note this is not done automatically with CEC; HASS sees when the Chromecast goes into a "playing" state and responds accordingly.
-- When something is casting to the Chromecast, intercept the play/pause button on the Roku remote to send play/pause to the Chromecast.
-  - This uses the `soundbar_controller` to catch the otherwise-ignored button press. It makes it easy to just grab the remote and not question which source is currently playing.
-
-As with the `bedroom_tv`, this package also exposes a [universal media player](https://www.home-assistant.io/integrations/universal/) to give one main `media_player` entity. It combines the normal Roku `media_player` with the specific Plex and Chromecast players.
-
-![Screenshot of Living Room Roku Remote](https://user-images.githubusercontent.com/2474463/78625303-b7d78a00-7859-11ea-92a1-a937dd174799.png)
-
-Depends on:
-- `media_player.65_tcl_roku_tv` - [Roku integration docs](https://www.home-assistant.io/integrations/roku/)
-- `media_player.plex_living_room_roku_tv` - [Plex integration docs](https://www.home-assistant.io/integrations/plex/)
-- [Roku Remote Custom Card](https://github.com/iantrich/roku-card)
-- [ESPHome](https://esphome.io/)
 
 
 ### [`nas`](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/nas.yaml)
@@ -161,7 +83,6 @@ Depends on:
 - [Plex integration](https://www.home-assistant.io/integrations/plex/)
 - [NZBGet integration](https://www.home-assistant.io/integrations/nzbget/)
 
-### (To be continued)
 
 ### [Window - HVAC Interlock](https://github.com/corbanmailloux/home-assistant-configuration/blob/master/packages/window_hvac_interlock.yaml)
 
